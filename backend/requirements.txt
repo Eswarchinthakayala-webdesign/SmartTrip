@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+python-jose[cryptography]
+passlib[bcrypt]
+sqlalchemy
+aiomysql
+python-dotenv
+pydantic[email]
+mistralai
+crewai
+langchain-mistralai
+langchain-community
+langgraph
+python-multipart
+bcrypt
+cryptography
+google-search-results

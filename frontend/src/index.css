@@ -1,0 +1,588 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Claude-inspired warm light theme */
+    --background: 35 30% 96%;
+    --foreground: 24 10% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 24 10% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 10% 10%;
+
+    --primary: 25 75% 45%; 
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 35 20% 92%;
+    --secondary-foreground: 24 10% 15%;
+
+    --muted: 35 20% 92%;
+    --muted-foreground: 24 10% 45%;
+
+    --accent: 25 75% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --border: 35 15% 88%;
+    --input: 35 15% 88%;
+    --ring: 25 75% 45%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 35 30% 96%;
+    --sidebar-foreground: 24 10% 30%;
+    --sidebar-primary: 25 75% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 35 20% 92%;
+    --sidebar-accent-foreground: 25 75% 45%;
+    --sidebar-border: 35 15% 88%;
+
+    /* Brand tokens */
+    --brand-raw:    25 75% 45%;
+    --md-fg:           hsl(24 10% 10%);
+    --md-muted:        hsl(24 10% 45%);
+    --md-border:       hsl(35 15% 88%);
+    --md-code-bg:      hsla(25, 75%, 45%, 0.1);
+    --md-code-fg:      hsl(25, 75%, 45%);
+    --md-h-accent:     hsl(25, 75%, 45%);
+    --md-li-marker:    hsl(25, 75%, 45%);
+    --md-table-head:   hsl(25, 75%, 45%, 0.05);
+    --md-table-stripe: hsl(35, 30%, 94%);
+    --md-hr:           hsl(35, 15%, 88%);
+    --md-pre-bg:       hsl(24, 10% 10%);
+    --md-pre-fg:       hsl(35, 30%, 94%);
+    --md-pre-border:   hsl(24, 10% 15%);
+  }
+
+  .dark {
+    /* Claude-inspired warm dark theme */
+    --background: 24 10% 8%;
+    --foreground: 35 30% 94%;
+
+    --card: 24 10% 12%;
+    --card-foreground: 35 30% 94%;
+
+    --popover: 24 10% 12%;
+    --popover-foreground: 35 30% 94%;
+
+    --primary: 25 85% 55%;
+    --primary-foreground: 0 0% 10%;
+
+    --secondary: 24 10% 15%;
+    --secondary-foreground: 35 30% 94%;
+
+    --muted: 24 10% 15%;
+    --muted-foreground: 24 10% 60%;
+
+    --accent: 25 85% 55%;
+    --accent-foreground: 0 0% 10%;
+
+    --border: 24 10% 20%;
+    --input: 24 10% 20%;
+    --ring: 25 85% 55%;
+
+    --sidebar-background: 24 10% 10%;
+    --sidebar-foreground: 35 30% 94%;
+    --sidebar-primary: 25 85% 55%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 24 10% 15%;
+    --sidebar-accent-foreground: 25 85% 55%;
+    --sidebar-border: 24 10% 20%;
+
+    /* Brand tokens dark */
+    --md-fg:           hsl(35 30% 94%);
+    --md-muted:        hsl(24 10% 60%);
+    --md-border:       hsl(24 10% 20%);
+    --md-code-bg:      hsla(25, 85%, 55%, 0.15);
+    --md-code-fg:      hsl(25, 85%, 55%);
+    --md-h-accent:     hsl(25, 85%, 55%);
+    --md-li-marker:    hsl(25, 85%, 55%);
+    --md-table-head:   hsl(24, 10%, 15%);
+    --md-table-stripe: hsl(24, 10%, 10%);
+    --md-hr:           hsl(24, 10%, 20%);
+    --md-pre-bg:       hsl(24, 10%, 5%);
+    --md-pre-fg:       hsl(35, 30%, 94%);
+    --md-pre-border:   hsl(24, 10%, 15%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans transition-colors duration-300;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  h1,
+  h2 {
+    font-family: 'Lora', Georgia, serif;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   MARKDOWN  (.smarttrip-md)
+   Scoped so it only applies inside itinerary / chat bubbles.
+   Supports light + dark via CSS custom properties above.
+───────────────────────────────────────────────────────────────── */
+
+.smarttrip-md {
+  color: var(--md-fg);
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Headings ──────────────────────────────────────────────────── */
+.smarttrip-md h1 {
+  font-family: inherit;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--md-fg);
+  letter-spacing: -0.025em;
+  margin: 0 0 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--md-border);
+  line-height: 1.3;
+}
+
+.smarttrip-md h2 {
+  font-family: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--md-fg);
+  letter-spacing: -0.015em;
+  margin: 2rem 0 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.smarttrip-md h2::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  background: var(--md-h-accent);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* Hide SVG anchor links inserted by markdown renderers like remark-gfm */
+.smarttrip-md a.anchor,
+.smarttrip-md h1 a svg,
+.smarttrip-md h2 a svg,
+.smarttrip-md h3 a svg,
+.smarttrip-md h4 a svg,
+.smarttrip-md h5 a svg,
+.smarttrip-md h6 a svg {
+  display: none !important;
+}
+
+.smarttrip-md h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--md-fg);
+  margin: 1.5rem 0 0.4rem;
+  letter-spacing: -0.01em;
+}
+
+.smarttrip-md h4 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--md-fg);
+  margin: 1.2rem 0 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.smarttrip-md h5,
+.smarttrip-md h6 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--md-muted);
+  margin: 1rem 0 0.3rem;
+}
+
+/* ── Paragraphs & text ─────────────────────────────────────────── */
+.smarttrip-md p {
+  color: var(--md-muted);
+  margin: 0 0 0.85rem;
+  line-height: 1.8;
+}
+
+.smarttrip-md p:last-child {
+  margin-bottom: 0;
+}
+
+.smarttrip-md strong {
+  color: var(--md-fg);
+  font-weight: 600;
+}
+
+.smarttrip-md em {
+  color: var(--md-muted);
+  font-style: italic;
+}
+
+.smarttrip-md del {
+  color: var(--md-muted);
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+
+.smarttrip-md mark {
+  background: var(--md-mark-bg);
+  color: var(--md-mark-fg);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+/* ── Links ─────────────────────────────────────────────────────── */
+.smarttrip-md a {
+  color: var(--md-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  transition: color 0.15s ease;
+}
+
+.smarttrip-md a:hover {
+  color: var(--md-link-hover);
+}
+
+/* ── Lists ─────────────────────────────────────────────────────── */
+.smarttrip-md ul,
+.smarttrip-md ol {
+  padding-left: 1.4rem;
+  margin: 0 0 0.85rem;
+}
+
+.smarttrip-md li {
+  color: var(--md-muted);
+  margin-bottom: 0.35rem;
+  line-height: 1.75;
+}
+
+.smarttrip-md ul li::marker {
+  color: var(--md-li-marker);
+}
+
+.smarttrip-md ol li::marker {
+  color: var(--md-li-marker);
+  font-weight: 600;
+  font-size: 0.85em;
+}
+
+.smarttrip-md li > p {
+  margin-bottom: 0.3rem;
+}
+
+.smarttrip-md li strong {
+  color: var(--md-fg);
+}
+
+/* Nested lists */
+.smarttrip-md ul ul,
+.smarttrip-md ol ol,
+.smarttrip-md ul ol,
+.smarttrip-md ol ul {
+  margin: 0.25rem 0 0.25rem 0.5rem;
+}
+
+/* ── Blockquote ────────────────────────────────────────────────── */
+.smarttrip-md blockquote {
+  border-left: 3px solid var(--md-bq-border);
+  background: var(--md-bq-bg);
+  padding: 0.65rem 1rem 0.65rem 1.1rem;
+  margin: 1rem 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.smarttrip-md blockquote p {
+  color: var(--md-fg);
+  font-style: italic;
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* ── Inline code ───────────────────────────────────────────────── */
+.smarttrip-md :not(pre) > code {
+  font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', monospace;
+  font-size: 0.8em;
+  background: var(--md-code-bg);
+  color: var(--md-code-fg);
+  padding: 0.15em 0.45em;
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+/* ── Code block ────────────────────────────────────────────────── */
+.smarttrip-md pre {
+  background: var(--md-pre-bg);
+  border: 1px solid var(--md-pre-border);
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+  position: relative;
+}
+
+.smarttrip-md pre code {
+  font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--md-pre-fg);
+  background: none;
+  padding: 0;
+  line-height: 1.7;
+}
+
+/* ── Horizontal rule ───────────────────────────────────────────── */
+.smarttrip-md hr {
+  border: none;
+  border-top: 1px solid var(--md-hr);
+  margin: 1.75rem 0;
+}
+
+/* ── Tables ────────────────────────────────────────────────────── */
+.smarttrip-md table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.865rem;
+  margin: 0; 
+  display: table; 
+  table-layout: auto;
+  border: 1px solid var(--md-border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+}
+
+.smarttrip-md thead {
+  background: var(--md-table-head);
+}
+
+.smarttrip-md th {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--md-fg);
+  border-bottom: 2px solid var(--md-border);
+}
+
+.smarttrip-md td {
+  padding: 0.85rem 1rem;
+  color: var(--md-muted);
+  border-bottom: 1px solid var(--md-border);
+  vertical-align: top;
+}
+
+.smarttrip-md tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.smarttrip-md tbody tr:nth-child(even) {
+  background: var(--md-table-stripe);
+}
+
+.smarttrip-md tbody tr:hover {
+  background: var(--md-table-stripe);
+  opacity: 0.8;
+}
+
+/* ── Keyboard / abbr ───────────────────────────────────────────── */
+.smarttrip-md kbd {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 0.78em;
+  background: var(--md-kbd-bg);
+  color: var(--md-kbd-fg);
+  border: 1px solid var(--md-kbd-border);
+  border-bottom-width: 2px;
+  padding: 0.15em 0.45em;
+  border-radius: 5px;
+}
+
+/* ── Images ────────────────────────────────────────────────────── */
+.smarttrip-md img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--md-border);
+  margin: 0.75rem 0;
+}
+
+/* ── Details / summary ─────────────────────────────────────────── */
+.smarttrip-md details {
+  border: 1px solid var(--md-border);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  margin: 0.75rem 0;
+}
+
+.smarttrip-md summary {
+  font-weight: 600;
+  color: var(--md-fg);
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+}
+
+.smarttrip-md summary::-webkit-details-marker {
+  display: none;
+}
+
+.smarttrip-md summary::before {
+  content: '▶';
+  display: inline-block;
+  font-size: 0.65em;
+  margin-right: 0.5em;
+  transition: transform 0.15s ease;
+  color: var(--md-h-accent);
+}
+
+.smarttrip-md details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+/* ── Task list checkboxes ──────────────────────────────────────── */
+.smarttrip-md input[type='checkbox'] {
+  accent-color: var(--md-h-accent);
+  width: 14px;
+  height: 14px;
+  margin-right: 0.4em;
+  vertical-align: middle;
+  cursor: default;
+}
+
+/* ── Spacing resets ────────────────────────────────────────────── */
+.smarttrip-md > *:first-child { margin-top: 0; }
+.smarttrip-md > *:last-child  { margin-bottom: 0; }
+
+/* ─────────────────────────────────────────────────────────────────
+   ANIMATIONS
+───────────────────────────────────────────────────────────────── */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+.animate-float-delayed {
+  animation: float 6s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+/* Cursor blink for streaming text */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.animate-blink {
+  animation: blink 0.65s steps(1) infinite;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   BACKGROUNDS
+───────────────────────────────────────────────────────────────── */
+
+.hero-gradient-light {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201, 106, 46, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 80% 20%, rgba(217, 119,  6, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 20% 60%, rgba(250, 204, 21, 0.04) 0%, transparent 60%);
+}
+
+.dark .hero-gradient-light {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 40%, rgba(217, 119,  6, 0.10) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 80% 20%, rgba(245, 158, 11, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 20% 60%, rgba(251, 191, 36, 0.04) 0%, transparent 60%);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   UTILITIES
+───────────────────────────────────────────────────────────────── */
+
+/* Glassmorphism */
+.glass {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Global Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 20px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
+}
+
+/* Specific Custom Scrollbar Class */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.2);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.6);
+}
+
+/* Firefox Support */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--border)) transparent;
+}
+
+/* Hidden scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
