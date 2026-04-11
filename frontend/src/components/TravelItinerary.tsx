@@ -25,12 +25,19 @@ export function TravelItinerary({ itinerary }: TravelItineraryProps) {
 
   return (
     <div className="mt-8 space-y-8">
-      <div className="p-6 bg-white rounded-md md shadow-lg animate-fade-in">
-        <h2 className="text-2xl font-semibold mb-4 text-travel-primary">
+      <div className="p-8 bg-card rounded-2xl border border-border shadow-sm animate-fade-in shadow-xl backdrop-blur-sm">
+        <h2 className="text-3xl font-bold mb-6 text-foreground" style={{ fontFamily: "'Lora', serif" }}>
           Your Travel Itinerary
         </h2>
-        <div className="prose prose-sm md:prose-base lg:prose-lg max-w-none">
-          <ReactMarkdown>{mainContent}</ReactMarkdown>
+        <div className="smarttrip-md">
+          <ReactMarkdown>
+            {mainContent
+              .replace(/^```markdown\s+([\s\S]*?)\s+```$/g, '$1')
+              .replace(/^```\s+([\s\S]*?)\s+```$/g, '$1')
+              .replace(/([^\n])\n(#+\s)/g, '$1\n\n$2')
+              .replace(/^(#+)([^\s#])/gm, '$1 $2')
+              .trim()}
+          </ReactMarkdown>
         </div>
 
         {flightsSection && (

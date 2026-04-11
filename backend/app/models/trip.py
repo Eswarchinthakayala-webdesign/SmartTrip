@@ -98,5 +98,6 @@ class PackingList(Base):
     name = Column(String(255))
     items = Column(JSON)
     ai_generated = Column(Boolean, default=False)
+    created_at = Column(DateTime, default=datetime.utcnow)
 
     trip = relationship("Trip", back_populates="packing_lists")

@@ -3,14 +3,15 @@ import { useNavigate } from "react-router-dom";
 
 interface User {
   id: string | number;
-  username: string;
+  username?: string;
+  full_name?: string;
   email: string;
 }
 
 interface AuthContextType {
   user: User | null;
   token: string | null;
-  login: (userData: User, token: string) => void;
+  login: (userData: any, token: string) => void;
   logout: () => void;
   isAuthenticated: boolean;
 }
@@ -42,18 +43,28 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           navigate("/login");
           return;
         }
+
+        const userData = JSON.parse(savedUser);
+        // Ensure username is populated for components that expect it
+        if (!userData.username && userData.full_name) {
+          userData.username = userData.full_name;
+        }
+
+        setToken(savedToken);
+        setUser(userData);
       } catch (err) {
         console.error("Invalid token format in storage. Clearing...");
         localStorage.removeItem("auth_token");
         localStorage.removeItem("auth_user");
       }
-
-      setToken(savedToken);
-      setUser(JSON.parse(savedUser));
     }
   }, [navigate]);
 
-  const login = (userData: User, authToken: string) => {
+  const login = (userData: any, authToken: string) => {
+    // Ensure username is populated from full_name if backend uses full_name
+    if (!userData.username && userData.full_name) {
+      userData.username = userData.full_name;
+    }
     setUser(userData);
     setToken(authToken);
     localStorage.setItem("auth_token", authToken);

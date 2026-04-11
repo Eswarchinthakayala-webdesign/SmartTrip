@@ -15,6 +15,7 @@ class Expense(Base):
     category_id = Column(String(36), ForeignKey("expense_categories.id"))
     amount = Column(Float)
     currency = Column(String(10), default="INR")
+    category = Column(String(100)) # Store direct category name
     converted_amount = Column(Float)
     base_currency = Column(String(10), default="INR")
     description = Column(String(512))
@@ -27,12 +28,25 @@ class Expense(Base):
 
     trip = relationship("Trip", back_populates="expenses")
     user = relationship("User", back_populates="expenses")
-    category = relationship("ExpenseCategory")
+    category_rel = relationship("ExpenseCategory")
+    splits = relationship("ExpenseSplit", back_populates="expense", cascade="all, delete-orphan")
 
     __table_args__ = (
         Index('idx_trip_expense_date', 'trip_id', 'expense_date'),
         Index('idx_user_expense_date', 'user_id', 'expense_date'),
     )
+
+class ExpenseSplit(Base):
+    __tablename__ = "expense_splits"
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    expense_id = Column(String(36), ForeignKey("expenses.id"))
+    user_id = Column(String(36), ForeignKey("users.id"))
+    amount = Column(Float)
+    is_paid = Column(Boolean, default=False)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    expense = relationship("Expense", back_populates="splits")
+    user = relationship("User")
 
 class ExpenseCategory(Base):
     __tablename__ = "expense_categories"

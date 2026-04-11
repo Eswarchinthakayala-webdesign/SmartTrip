@@ -23,6 +23,8 @@ const PublicRoute = ({ children }: { children: React.ReactNode }) => {
   return <>{children}</>;
 };
 
+import { PageTransition } from "./components/PageTransition";
+
 const App = () => (
   <ThemeProvider>
     <QueryClientProvider client={queryClient}>
@@ -37,7 +39,9 @@ const App = () => (
                 path="/login" 
                 element={
                   <PublicRoute>
-                    <LoginPage />
+                    <PageTransition>
+                      <LoginPage />
+                    </PageTransition>
                   </PublicRoute>
                 } 
               />
@@ -45,7 +49,9 @@ const App = () => (
                 path="/register" 
                 element={
                   <PublicRoute>
-                    <RegisterPage />
+                    <PageTransition>
+                      <RegisterPage />
+                    </PageTransition>
                   </PublicRoute>
                 } 
               />
@@ -53,7 +59,9 @@ const App = () => (
                 path="/dashboard" 
                 element={
                   <ProtectedRoute>
-                    <MasterDashboard />
+                    <PageTransition>
+                      <MasterDashboard />
+                    </PageTransition>
                   </ProtectedRoute>
                 } 
               />
@@ -61,7 +69,9 @@ const App = () => (
                 path="/planner" 
                 element={
                   <ProtectedRoute>
-                    <Index />
+                    <PageTransition>
+                      <Index />
+                    </PageTransition>
                   </ProtectedRoute>
                 } 
               />

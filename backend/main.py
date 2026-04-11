@@ -1,15 +1,22 @@
 import os
+os.environ["OTEL_SDK_DISABLED"] = "true"
+os.environ["CREWAI_TELEMETRY_OPT_OUT"] = "true"
+os.environ["CREWAI_TRACING_ENABLED"] = "false"
 import sys
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.routers import auth, trips, chat
+from app.routers import auth, trips, chat, bookings, safety, group
 
 # Ensure UTF-8 for Windows consistency
 if sys.platform == "win32":
-    if hasattr(sys.stdout, 'reconfigure'):
-        sys.stdout.reconfigure(encoding='utf-8', errors='replace')
-    if hasattr(sys.stderr, 'reconfigure'):
-        sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+    try:
+        if hasattr(sys.stdout, 'reconfigure'):
+            sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+        if hasattr(sys.stderr, 'reconfigure'):
+            sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+    except:
+        pass
+    os.environ["PYTHONIOENCODING"] = "utf-8"
 
 
 app = FastAPI(title="SmartTrip AI Modular API", version="2.0.0")
@@ -27,7 +34,9 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(trips.router)
 app.include_router(chat.router)
-
+app.include_router(bookings.router)
+app.include_router(safety.router)
+app.include_router(group.router)
 
 @app.get("/")
 async def root():

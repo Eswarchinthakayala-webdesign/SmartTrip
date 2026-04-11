@@ -20,15 +20,16 @@ async def get_current_user(
         detail="Could not validate credentials",
         headers={"WWW-Authenticate": "Bearer"},
     )
+    if not token or token.lower() in ("null", "undefined"):
+        raise credentials_exception
     try:
-        print(f"DEBUG: Decoding token with secret: {settings.SECRET_KEY[:5]}... and algo: {settings.ALGORITHM}")
         payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
-        print(f"DEBUG: Full Payload: {payload}")
-        user_id: str = payload.get("sub")
-        print(f"DEBUG: Payload sub: {user_id}")
+        user_id: str = payload.get("sub") or payload.get("id")
         if user_id is None:
-            print("DEBUG: No sub in payload")
             raise credentials_exception
+    except JWTError as e:
+        print(f"DEBUG: JWT Decode Error: {str(e)}")
+        raise credentials_exception
     except Exception as e:
         print(f"DEBUG: JWT Error: {str(e)}")
         raise credentials_exception
@@ -49,3 +50,16 @@ async def get_optional_user(
         return await get_current_user(token, db)
     except:
         return None
+
+async def get_current_user_ws(token: str) -> str:
+    """Version of get_current_user for WebSockets that returns user_id directly."""
+    if not token or token == "null" or token == "undefined":
+        raise ValueError("Invalid token")
+    try:
+        payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
+        user_id: str = payload.get("sub") or payload.get("id")
+        if not user_id:
+            raise ValueError("No user_id in token")
+        return user_id
+    except JWTError:
+        raise ValueError("Could not validate credentials")

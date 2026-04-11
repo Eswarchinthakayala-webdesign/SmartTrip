@@ -18,6 +18,8 @@ class User(Base):
     home_country = Column(String(100))
     travel_style = Column(String(50)) 
     notification_prefs = Column(JSON)
+    emergency_contacts = Column(JSON, default=list) # List of dicts e.g. [{"name": "Dad", "phone": "+123"}]
+    medical_info = Column(JSON, default=dict) # Blood group, allergies, meds, etc.
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     deleted_at = Column(DateTime, nullable=True, index=True)

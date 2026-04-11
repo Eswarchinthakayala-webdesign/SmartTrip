@@ -21,7 +21,7 @@ export default function RegisterPage() {
       const response = await fetch("http://localhost:5000/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, email, password }),
+        body: JSON.stringify({ full_name: username, email, password }),
       });
       const data = await response.json();
       if (response.ok) {

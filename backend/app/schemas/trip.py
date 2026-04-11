@@ -3,13 +3,14 @@ from datetime import date, datetime
 from typing import List, Optional, Dict, Any
 
 class TravelPreferences(BaseModel):
-    source: str
+    source: Optional[str] = "Unknown"
     destination: str
-    startDate: date
-    endDate: date
-    budget: str
-    travelers: str
-    interests: List[str]
+    startDate: Any = None
+    endDate: Any = None
+    budget: Any = "N/A"
+    travelers: Any = "1"
+    interests: Optional[List[Any]] = []
+    tripType: Optional[str] = "Vacation" 
 
 class TripBase(BaseModel):
     title: str

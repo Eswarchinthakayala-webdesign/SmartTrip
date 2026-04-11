@@ -38,7 +38,7 @@ async def login(user_in: UserLogin, db: AsyncSession = Depends(get_db)):
     if not user or not verify_password(user_in.password, user.password_hash):
         raise HTTPException(status_code=401, detail="Invalid credentials")
     
-    token = create_access_token(data={"sub": user.id})
+    token = create_access_token(data={"sub": user.id, "id": user.id})
     return {
         "token": token,
         "user": UserResponse.from_orm(user)

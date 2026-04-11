@@ -3,11 +3,10 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Apr 09, 2026 at 06:53 AM
+-- Generation Time: Apr 11, 2026 at 08:29 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
-SET FOREIGN_KEY_CHECKS=0;
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
@@ -23,6 +22,22 @@ SET time_zone = "+00:00";
 --
 CREATE DATABASE IF NOT EXISTS `smart_trip` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE `smart_trip`;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `activity_votes`
+--
+
+DROP TABLE IF EXISTS `activity_votes`;
+CREATE TABLE `activity_votes` (
+  `id` varchar(36) NOT NULL,
+  `group_id` varchar(36) DEFAULT NULL,
+  `activity_id` varchar(36) DEFAULT NULL,
+  `user_id` varchar(36) DEFAULT NULL,
+  `vote` int(11) DEFAULT NULL,
+  `created_at` datetime DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -111,6 +126,7 @@ CREATE TABLE `expenses` (
   `user_id` varchar(36) DEFAULT NULL,
   `category_id` varchar(36) DEFAULT NULL,
   `amount` float DEFAULT NULL,
+  `category` varchar(100) DEFAULT NULL,
   `currency` varchar(10) DEFAULT NULL,
   `converted_amount` float DEFAULT NULL,
   `base_currency` varchar(10) DEFAULT NULL,
@@ -142,6 +158,37 @@ CREATE TABLE `expense_categories` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `expense_splits`
+--
+
+DROP TABLE IF EXISTS `expense_splits`;
+CREATE TABLE `expense_splits` (
+  `id` varchar(36) NOT NULL,
+  `expense_id` varchar(36) DEFAULT NULL,
+  `user_id` varchar(36) DEFAULT NULL,
+  `amount` float DEFAULT NULL,
+  `is_paid` tinyint(1) DEFAULT 0,
+  `created_at` datetime DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `group_chat_messages`
+--
+
+DROP TABLE IF EXISTS `group_chat_messages`;
+CREATE TABLE `group_chat_messages` (
+  `id` varchar(36) NOT NULL,
+  `group_id` varchar(36) DEFAULT NULL,
+  `user_id` varchar(36) DEFAULT NULL,
+  `content` text DEFAULT NULL,
+  `created_at` datetime DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `group_members`
 --
 
@@ -156,6 +203,22 @@ CREATE TABLE `group_members` (
   `last_known_lat` float DEFAULT NULL,
   `last_known_lng` float DEFAULT NULL,
   `last_location_at` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `group_tasks`
+--
+
+DROP TABLE IF EXISTS `group_tasks`;
+CREATE TABLE `group_tasks` (
+  `id` varchar(36) NOT NULL,
+  `group_id` varchar(36) DEFAULT NULL,
+  `title` varchar(255) DEFAULT NULL,
+  `priority` varchar(20) DEFAULT 'med',
+  `status` varchar(20) DEFAULT 'pending',
+  `created_at` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -202,6 +265,22 @@ CREATE TABLE `itinerary_activities` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `itinerary_comments`
+--
+
+DROP TABLE IF EXISTS `itinerary_comments`;
+CREATE TABLE `itinerary_comments` (
+  `id` varchar(36) NOT NULL,
+  `group_id` varchar(36) DEFAULT NULL,
+  `activity_id` varchar(36) DEFAULT NULL,
+  `user_id` varchar(36) DEFAULT NULL,
+  `content` text DEFAULT NULL,
+  `created_at` datetime DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `itinerary_days`
 --
 
@@ -230,7 +309,8 @@ CREATE TABLE `packing_lists` (
   `user_id` varchar(36) DEFAULT NULL,
   `name` varchar(255) DEFAULT NULL,
   `items` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`items`)),
-  `ai_generated` tinyint(1) DEFAULT NULL
+  `ai_generated` tinyint(1) DEFAULT NULL,
+  `created_at` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -299,6 +379,38 @@ CREATE TABLE `trips` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `trip_planning_messages`
+--
+
+DROP TABLE IF EXISTS `trip_planning_messages`;
+CREATE TABLE `trip_planning_messages` (
+  `id` varchar(36) NOT NULL,
+  `session_id` varchar(36) DEFAULT NULL,
+  `role` varchar(50) DEFAULT NULL,
+  `content` text DEFAULT NULL,
+  `created_at` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `trip_planning_sessions`
+--
+
+DROP TABLE IF EXISTS `trip_planning_sessions`;
+CREATE TABLE `trip_planning_sessions` (
+  `id` varchar(36) NOT NULL,
+  `user_id` varchar(36) DEFAULT NULL,
+  `status` varchar(50) DEFAULT NULL,
+  `collected_data` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`collected_data`)),
+  `trip_id` varchar(36) DEFAULT NULL,
+  `created_at` datetime DEFAULT NULL,
+  `updated_at` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `users`
 --
 
@@ -315,7 +427,9 @@ CREATE TABLE `users` (
   `notification_prefs` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`notification_prefs`)),
   `created_at` datetime DEFAULT NULL,
   `updated_at` datetime DEFAULT NULL,
-  `deleted_at` datetime DEFAULT NULL
+  `deleted_at` datetime DEFAULT NULL,
+  `emergency_contacts` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`emergency_contacts`)),
+  `medical_info` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`medical_info`))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -335,6 +449,12 @@ CREATE TABLE `user_preference_embeddings` (
 --
 -- Indexes for dumped tables
 --
+
+--
+-- Indexes for table `activity_votes`
+--
+ALTER TABLE `activity_votes`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `bookings`
@@ -381,12 +501,30 @@ ALTER TABLE `expense_categories`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `expense_splits`
+--
+ALTER TABLE `expense_splits`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `group_chat_messages`
+--
+ALTER TABLE `group_chat_messages`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `group_members`
 --
 ALTER TABLE `group_members`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `idx_group_user_unique` (`group_id`,`user_id`),
   ADD KEY `user_id` (`user_id`);
+
+--
+-- Indexes for table `group_tasks`
+--
+ALTER TABLE `group_tasks`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `group_trips`
@@ -404,6 +542,12 @@ ALTER TABLE `itinerary_activities`
   ADD PRIMARY KEY (`id`),
   ADD KEY `idx_day_start_time` (`day_id`,`start_time`),
   ADD KEY `ix_itinerary_activities_day_id` (`day_id`);
+
+--
+-- Indexes for table `itinerary_comments`
+--
+ALTER TABLE `itinerary_comments`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `itinerary_days`
@@ -444,6 +588,21 @@ ALTER TABLE `trips`
   ADD KEY `ix_trips_end_date` (`end_date`),
   ADD KEY `ix_trips_user_id` (`user_id`),
   ADD KEY `ix_trips_start_date` (`start_date`);
+
+--
+-- Indexes for table `trip_planning_messages`
+--
+ALTER TABLE `trip_planning_messages`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `session_id` (`session_id`);
+
+--
+-- Indexes for table `trip_planning_sessions`
+--
+ALTER TABLE `trip_planning_sessions`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `trip_id` (`trip_id`),
+  ADD KEY `ix_trip_planning_sessions_user_id` (`user_id`);
 
 --
 -- Indexes for table `users`
@@ -545,11 +704,23 @@ ALTER TABLE `trips`
   ADD CONSTRAINT `trips_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`);
 
 --
+-- Constraints for table `trip_planning_messages`
+--
+ALTER TABLE `trip_planning_messages`
+  ADD CONSTRAINT `trip_planning_messages_ibfk_1` FOREIGN KEY (`session_id`) REFERENCES `trip_planning_sessions` (`id`);
+
+--
+-- Constraints for table `trip_planning_sessions`
+--
+ALTER TABLE `trip_planning_sessions`
+  ADD CONSTRAINT `trip_planning_sessions_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`),
+  ADD CONSTRAINT `trip_planning_sessions_ibfk_2` FOREIGN KEY (`trip_id`) REFERENCES `trips` (`id`);
+
+--
 -- Constraints for table `user_preference_embeddings`
 --
 ALTER TABLE `user_preference_embeddings`
   ADD CONSTRAINT `user_preference_embeddings_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`);
-SET FOREIGN_KEY_CHECKS=1;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

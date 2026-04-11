@@ -1,69 +1,74 @@
-# Welcome to your Lovable project
+# SmartTrip AI - Frontend
 
-## Project info
+SmartTrip AI is a modern web application designed to revolutionize travel planning through AI-driven insights, real-time tracking, and comprehensive itinerary management.
 
-**URL**: https://lovable.dev/projects/40cee917-e05a-4a2b-afde-113ff710ac5b
+## ✨ Features
 
-## How can I edit this code?
+- **🤖 AI Travel Concierge**: Custom itinerary generation using state-of-the-art LLMs (Gemini & Mistral).
+- **✈️ Live Flight Tracking**: Real-time flight status and details integration.
+- **💰 Expense Management**: Visual budget tracking and expense categorization using interactive charts.
+- **📅 Smart Itineraries**: Interactive, day-by-day travel planning with rich media support.
+- **🎨 Premium UI/UX**: Built with a focus on aesthetics using Tailwind CSS, Framer Motion, and shadcn/ui.
+- **🌓 Dark Mode**: Fully responsive design with seamless light/dark mode transitions.
 
-There are several ways of editing your application.
+## 🚀 Tech Stack
 
-**Use Lovable**
+- **Core**: [React 18](https://reactjs.org/) + [TypeScript](https://www.typescriptlang.org/)
+- **Build Tool**: [Vite](https://vitejs.dev/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **Components**: [shadcn/ui](https://ui.shadcn.com/) based on [Radix UI](https://www.radix-ui.com/)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
+- **Data Fetching**: [TanStack Query (React Query)](https://tanstack.com/query/latest)
+- **Routing**: [React Router v6](https://reactrouter.com/)
+- **Icons**: [Lucide React](https://lucide.dev/)
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/40cee917-e05a-4a2b-afde-113ff710ac5b) and start prompting.
+## 🛠️ Getting Started
 
-Changes made via Lovable will be committed automatically to this repo.
+### Prerequisites
 
-**Use your preferred IDE**
+- Node.js (v18 or higher)
+- npm or bun
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Installation
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd frontend
+   ```
 
-Follow these steps:
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+3. Configure environment variables:
+   Create a `.env` file in the `frontend` root:
+   ```env
+   VITE_API_BASE_URL=http://localhost:8000
+   ```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
 
-# Step 3: Install the necessary dependencies.
-npm i
+## 🏗️ Project Structure
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+- `src/components`: Reusable UI components (shadcn/ui).
+- `src/components/modules`: Feature-specific modules (ItineraryManager, FlightTracker, etc.).
+- `src/pages`: Application pages and route components.
+- `src/hooks`: Custom React hooks for state and data management.
+- `src/services`: API integration and service logic.
+- `src/lib`: Utility functions and configuration.
 
-**Edit a file directly in GitHub**
+## 📝 Scripts
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+- `npm run dev`: Starts development server.
+- `npm run build`: Builds the application for production.
+- `npm run lint`: Runs ESLint for code quality checks.
+- `npm run preview`: Locally previews the production build.
 
-**Use GitHub Codespaces**
+---
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with .
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/40cee917-e05a-4a2b-afde-113ff710ac5b) and click on Share -> Publish.
-
-## I want to use a custom domain - is that possible?
-
-We don't support custom domains (yet). If you want to deploy your project under your own domain then we recommend using Netlify. Visit our docs for more details: [Custom domains](https://docs.lovable.dev/tips-tricks/custom-domain/)
+Developed with ❤️ by the SmartTrip AI Team.

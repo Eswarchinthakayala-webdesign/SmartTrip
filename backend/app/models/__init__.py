@@ -4,6 +4,6 @@ from .trip import Trip, ItineraryDay, Activity, PackingList, TripPlanningSession
 from .booking import Booking
 from .expense import Expense, ExpenseCategory, TravelAnalytics
 from .chat import ChatSession, ChatMessage
-from .group import GroupTrip, GroupMember
+from .group import GroupTrip, GroupMember, ActivityVote, ItineraryComment, GroupTask, GroupChatMessage
 from .safety import SafetyAlert
 from .intelligence import UserPreferenceEmbedding, DestinationEmbedding

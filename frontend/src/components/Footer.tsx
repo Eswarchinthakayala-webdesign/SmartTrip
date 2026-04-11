@@ -18,7 +18,7 @@ const socialLinks = [
 export default function Footer() {
   return (
     <footer className="bg-card border-t border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Footer */}
         <div className="py-16 grid grid-cols-2 md:grid-cols-6 gap-8">
           {/* Brand Column */}
