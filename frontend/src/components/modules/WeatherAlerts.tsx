@@ -268,7 +268,7 @@ export const WeatherAlerts: React.FC<{ destination: string }> = ({ destination }
     }
     setRefreshing(true);
     try {
-      const res = await fetch(`http://localhost:5000/api/weather?location=${encodeURIComponent(destination)}`);
+      const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/weather?location=${encodeURIComponent(destination)}`);
       if (res.ok) setWeather(await res.json());
     } catch (err) {
       console.error("[WeatherAlerts] fetch error:", err);

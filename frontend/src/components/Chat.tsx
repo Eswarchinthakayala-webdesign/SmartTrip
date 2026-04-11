@@ -25,7 +25,7 @@ export function Chat({ itinerary }: ChatProps) {
 
   const generateResponse = async (userInput: string) => {
     try {
-      const response = await fetch("http://localhost:5000/api/chat", {
+      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/chat`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

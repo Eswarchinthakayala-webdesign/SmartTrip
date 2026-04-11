@@ -70,7 +70,7 @@ interface ItineraryManagerProps {
 // ─────────────────────────────────────────────────────────
 
 const LOG_POLL_MS    = 1_500;
-const LOG_API        = "http://localhost:5000/api/plan-logs";
+const LOG_API        = `${import.meta.env.VITE_API_BASE_URL}/plan-logs`;
 const STREAM_STEP    = 8;   // chars revealed per tick
 const STREAM_TICK_MS = 14;
 
@@ -571,7 +571,7 @@ const GroupDecisionBoard: React.FC<{ tripId: string; token?: string }> = ({ trip
     const fetchGroupData = async () => {
       if (!authToken || authToken === "null" || authToken === "undefined") return;
       try {
-        const res = await fetch(`http://localhost:5000/api/groups/info/${tripId}`, {
+        const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/groups/info/${tripId}`, {
           headers: { "Authorization": `Bearer ${authToken}` }
         });
         const data = await res.json();
@@ -579,7 +579,7 @@ const GroupDecisionBoard: React.FC<{ tripId: string; token?: string }> = ({ trip
           setGroup(data);
           // Fetch activities for this trip's group (voting needs IDs)
           // For simplicity, we fetch them from the backend
-          const actsRes = await fetch(`http://localhost:5000/api/groups/trip-activities/${tripId}`, {
+          const actsRes = await fetch(`${import.meta.env.VITE_API_BASE_URL}/groups/trip-activities/${tripId}`, {
              headers: { "Authorization": `Bearer ${localStorage.getItem("token")}` }
           });
           const actsData = await actsRes.json();
@@ -594,7 +594,7 @@ const GroupDecisionBoard: React.FC<{ tripId: string; token?: string }> = ({ trip
     const token = localStorage.getItem("token");
     if (!token) return;
     try {
-      await fetch(`http://localhost:5000/api/groups/vote`, {
+      await fetch(`${import.meta.env.VITE_API_BASE_URL}/groups/vote`, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",

@@ -257,7 +257,8 @@ export default function MasterDashboard() {
   /* ── Live planning logs via WS ─────────────────────────────── */
   useEffect(() => {
     if (!isPlanning) return;
-    const wsUrl = `${window.location.protocol === "https:" ? "wss:" : "ws:"}//${window.location.hostname}:5000/api/plan-logs/ws`;
+    const baseUrl = import.meta.env.VITE_API_BASE_URL.replace(/^http/, 'ws');
+    const wsUrl = `${baseUrl}/plan-logs/ws`;
     const ws = new WebSocket(wsUrl);
     ws.onmessage = (e) => {
       const data = JSON.parse(e.data);
@@ -277,7 +278,7 @@ export default function MasterDashboard() {
   const fetchDashboardStats = async () => {
     if (!token) return;
     try {
-      const res = await fetch("http://localhost:5000/api/dashboard/stats", {
+      const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/dashboard/stats`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {
@@ -293,7 +294,7 @@ export default function MasterDashboard() {
   const fetchAllTrips = async () => {
     if (!token) return;
     try {
-      const res = await fetch("http://localhost:5000/api/all", {
+      const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/all`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) setAllTrips(await res.json());
@@ -303,7 +304,7 @@ export default function MasterDashboard() {
   const fetchLatestItinerary = async () => {
     if (!token) return;
     try {
-      const res = await fetch("http://localhost:5000/api/itinerary/latest", {
+      const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/itinerary/latest`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {
@@ -325,7 +326,7 @@ export default function MasterDashboard() {
     setItinerary("");
     setActiveTab("itinerary");
     try {
-      const res = await fetch("http://localhost:5000/api/generate-plan", {
+      const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/generate-plan`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
         body: JSON.stringify(prefs),

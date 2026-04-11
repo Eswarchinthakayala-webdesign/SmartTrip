@@ -160,10 +160,10 @@ export const ExpenseManager = ({
     addLog('Polling financial ledger...', 'info');
     try {
       const [expRes, anaRes] = await Promise.all([
-        fetch(`http://localhost:5000/api/trips/${tripId}/expenses`, {
+        fetch(`${import.meta.env.VITE_API_BASE_URL}/trips/${tripId}/expenses`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
-        fetch(`http://localhost:5000/api/trips/${tripId}/analytics`, {
+        fetch(`${import.meta.env.VITE_API_BASE_URL}/trips/${tripId}/analytics`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
       ]);
@@ -192,7 +192,7 @@ export const ExpenseManager = ({
     setIsSaving(true);
     addLog(`Deploying ₹${amount} record under ${category}...`, 'info');
     try {
-      const res = await fetch(`http://localhost:5000/api/trips/${tripId}/expenses`, {
+      const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/trips/${tripId}/expenses`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({
@@ -220,7 +220,7 @@ export const ExpenseManager = ({
     setIsLoggingAI(true);
     addLog(`AI Synthesis: Parsing natural text input...`, 'ai');
     try {
-      const res = await fetch(`http://localhost:5000/api/trips/${tripId}/log-expense-nl`, {
+      const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/trips/${tripId}/log-expense-nl`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ text: aiInput }),
@@ -244,7 +244,7 @@ export const ExpenseManager = ({
       setIsExporting(true);
       addLog('Generating secure PDF financial report...', 'info');
       try {
-          const res = await fetch(`http://localhost:5000/api/trips/${tripId}/export-expenses`, {
+          const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/trips/${tripId}/export-expenses`, {
               headers: { Authorization: `Bearer ${token}` }
           });
           if (res.ok) {
@@ -272,7 +272,7 @@ export const ExpenseManager = ({
       
       addLog(`Updating mission budget to ₹${tempBudget}...`, 'info');
       try {
-          const res = await fetch(`http://localhost:5000/api/trips/${tripId}/budget`, {
+          const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/trips/${tripId}/budget`, {
               method: 'PATCH',
               headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
               body: JSON.stringify({ budget: Number(tempBudget) })
@@ -291,7 +291,7 @@ export const ExpenseManager = ({
   // ── Delete ───────────────────────────────────────────────────────────────
   const deleteExpense = async (id: string) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/trips/${tripId}/expenses/${id}`, {
+      const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/trips/${tripId}/expenses/${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });

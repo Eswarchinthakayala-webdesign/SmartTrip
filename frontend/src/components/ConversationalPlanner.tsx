@@ -251,7 +251,7 @@ export function ConversationalPlanner({
     if (!token) return;
     const load = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/plan-chat/history", {
+        const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/plan-chat/history`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (res.ok) {
@@ -282,7 +282,7 @@ export function ConversationalPlanner({
     setIsGenerating(true);
 
     try {
-      const res = await fetch("http://localhost:5000/api/plan-chat", {
+      const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/plan-chat`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

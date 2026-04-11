@@ -171,14 +171,14 @@ export const SafetyManager = ({
 
   const fetchContacts = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/safety/contacts", { headers });
+      const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/safety/contacts`, { headers });
       if (res.ok) setContacts((await res.json()).contacts ?? []);
     } catch (e) { console.error("[safety] contacts:", e); }
   };
 
   const fetchMedicalInfo = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/safety/medical", { headers });
+      const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/safety/medical`, { headers });
       if (res.ok) setMedicalInfo(await res.json());
     } catch (e) { console.error("[safety] medical:", e); }
   };
@@ -186,7 +186,7 @@ export const SafetyManager = ({
   const fetchAlerts = async () => {
     setLoading(true);
     try {
-      const res = await fetch(`http://localhost:5000/api/safety/alerts/${tripId}`, { headers });
+      const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/safety/alerts/${tripId}`, { headers });
       if (res.ok) setAlerts(await res.json());
     } catch (e) { console.error("[safety] alerts:", e); }
     finally { setLoading(false); }
@@ -198,7 +198,7 @@ export const SafetyManager = ({
     navigator.geolocation.getCurrentPosition(
       async ({ coords: { latitude, longitude } }) => {
         try {
-          const res = await fetch("http://localhost:5000/api/safety/sos", {
+          const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/safety/sos`, {
             method: "POST",
             headers: jsonHeaders,
             body: JSON.stringify({ lat: latitude, lng: longitude, trip_id: tripId }),
@@ -224,7 +224,7 @@ export const SafetyManager = ({
     setSavingContact(true);
     const updated = [...contacts, newContact];
     try {
-      const res = await fetch("http://localhost:5000/api/safety/contacts", {
+      const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/safety/contacts`, {
         method: "POST",
         headers: jsonHeaders,
         body: JSON.stringify({ contacts: updated }),
@@ -241,7 +241,7 @@ export const SafetyManager = ({
   const removeContact = async (idx: number) => {
     const updated = contacts.filter((_, i) => i !== idx);
     try {
-      const res = await fetch("http://localhost:5000/api/safety/contacts", {
+      const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/safety/contacts`, {
         method: "POST",
         headers: jsonHeaders,
         body: JSON.stringify({ contacts: updated }),
@@ -253,7 +253,7 @@ export const SafetyManager = ({
   const saveMedical = async () => {
     setSavingMedical(true);
     try {
-      const res = await fetch("http://localhost:5000/api/safety/medical", {
+      const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/safety/medical`, {
         method: "POST",
         headers: jsonHeaders,
         body: JSON.stringify(medicalInfo),

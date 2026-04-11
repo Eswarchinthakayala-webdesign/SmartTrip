@@ -129,17 +129,17 @@ export const GroupManager: React.FC<GroupManagerProps> = ({ tripId, token: propT
   const fetchGroupData = async () => {
     if (!tripId || !authToken || authToken === 'null') { setLoading(false); return; }
     try {
-      const res  = await fetch(`http://localhost:5000/api/groups/info/${tripId}`, { headers: { Authorization: `Bearer ${authToken}` } });
+      const res  = await fetch(`${import.meta.env.VITE_API_BASE_URL}/groups/info/${tripId}`, { headers: { Authorization: `Bearer ${authToken}` } });
       const data = await res.json();
       if (data.is_group) {
         setIsGroup(true);
         setGroupInfo({ id: data.group_id, name: data.name, invite_code: data.invite_code });
         setMembers(data.members || []);
         const [actsR, expR, taskR, chatR] = await Promise.all([
-          fetch(`http://localhost:5000/api/groups/trip-activities/${tripId}`,      { headers: { Authorization: `Bearer ${authToken}` } }),
-          fetch(`http://localhost:5000/api/groups/expenses-list/${tripId}`,         { headers: { Authorization: `Bearer ${authToken}` } }),
-          fetch(`http://localhost:5000/api/groups/tasks/${data.group_id}`,          { headers: { Authorization: `Bearer ${authToken}` } }),
-          fetch(`http://localhost:5000/api/groups/chat-history/${data.group_id}`,   { headers: { Authorization: `Bearer ${authToken}` } }),
+          fetch(`${import.meta.env.VITE_API_BASE_URL}/groups/trip-activities/${tripId}`,      { headers: { Authorization: `Bearer ${authToken}` } }),
+          fetch(`${import.meta.env.VITE_API_BASE_URL}/groups/expenses-list/${tripId}`,         { headers: { Authorization: `Bearer ${authToken}` } }),
+          fetch(`${import.meta.env.VITE_API_BASE_URL}/groups/tasks/${data.group_id}`,          { headers: { Authorization: `Bearer ${authToken}` } }),
+          fetch(`${import.meta.env.VITE_API_BASE_URL}/groups/chat-history/${data.group_id}`,   { headers: { Authorization: `Bearer ${authToken}` } }),
         ]);
         if (actsR.ok)  setActivities(await actsR.json());
         if (expR.ok)   setExpenses(await expR.json());
@@ -154,7 +154,8 @@ export const GroupManager: React.FC<GroupManagerProps> = ({ tripId, token: propT
 
   const connectChatWS = (groupId: string) => {
     chatWsRef.current?.close();
-    const ws = new WebSocket(`ws://localhost:5000/api/groups/ws/chat/${groupId}?token=${authToken}`);
+    const wsBaseUrl = import.meta.env.VITE_API_BASE_URL.replace(/^http/, 'ws');
+    const ws = new WebSocket(`${wsBaseUrl}/groups/ws/chat/${groupId}?token=${authToken}`);
     ws.onmessage = (e) => {
       const d = JSON.parse(e.data);
       if (d.type === 'chat_message') setChatMessages((p) => [...p, d]);
@@ -170,7 +171,7 @@ export const GroupManager: React.FC<GroupManagerProps> = ({ tripId, token: propT
 
   const createGroup = async () => {
     try {
-      const res  = await fetch('http://localhost:5000/api/groups/create', {
+      const res  = await fetch(`${import.meta.env.VITE_API_BASE_URL}/groups/create`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${authToken}` },
         body: JSON.stringify({ trip_id: tripId, name: 'Expedition Squad' }),
@@ -183,7 +184,7 @@ export const GroupManager: React.FC<GroupManagerProps> = ({ tripId, token: propT
   const joinGroup = async () => {
     if (!joinCode.trim()) return;
     try {
-      const res  = await fetch('http://localhost:5000/api/groups/join', {
+      const res  = await fetch(`${import.meta.env.VITE_API_BASE_URL}/groups/join`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${authToken}` },
         body: JSON.stringify({ invite_code: joinCode }),
@@ -197,7 +198,7 @@ export const GroupManager: React.FC<GroupManagerProps> = ({ tripId, token: propT
   const addTask = async () => {
     if (!pendingTask.title) return;
     try {
-      await fetch('http://localhost:5000/api/groups/tasks/create', {
+      await fetch(`${import.meta.env.VITE_API_BASE_URL}/groups/tasks/create`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${authToken}` },
         body: JSON.stringify({ group_id: groupInfo?.id, title: pendingTask.title, priority: pendingTask.priority }),
@@ -210,7 +211,7 @@ export const GroupManager: React.FC<GroupManagerProps> = ({ tripId, token: propT
 
   const toggleTask = async (taskId: string) => {
     try {
-      await fetch(`http://localhost:5000/api/groups/tasks/${taskId}/toggle`, {
+      await fetch(`${import.meta.env.VITE_API_BASE_URL}/groups/tasks/${taskId}/toggle`, {
         method: 'PATCH', headers: { Authorization: `Bearer ${authToken}` },
       });
       setTasks((p) => p.map((t) => t.id === taskId ? { ...t, status: t.status === 'done' ? 'pending' : 'done' } : t));
@@ -219,12 +220,12 @@ export const GroupManager: React.FC<GroupManagerProps> = ({ tripId, token: propT
 
   const handleVote = async (actId: string, vote: number) => {
     try {
-      await fetch('http://localhost:5000/api/groups/vote', {
+      await fetch(`${import.meta.env.VITE_API_BASE_URL}/groups/vote`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${authToken}` },
         body: JSON.stringify({ group_id: groupInfo?.id, activity_id: actId, vote }),
       });
-      const r = await fetch(`http://localhost:5000/api/groups/trip-activities/${tripId}`, { headers: { Authorization: `Bearer ${authToken}` } });
+      const r = await fetch(`${import.meta.env.VITE_API_BASE_URL}/groups/trip-activities/${tripId}`, { headers: { Authorization: `Bearer ${authToken}` } });
       if (r.ok) setActivities(await r.json());
     } catch { /* silent */ }
   };
@@ -233,7 +234,7 @@ export const GroupManager: React.FC<GroupManagerProps> = ({ tripId, token: propT
     const amount = parseFloat(pendingExp.amount);
     if (!pendingExp.description || isNaN(amount)) return;
     try {
-      await fetch('http://localhost:5000/api/groups/expense', {
+      await fetch(`${import.meta.env.VITE_API_BASE_URL}/groups/expense`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${authToken}` },
         body: JSON.stringify({
@@ -254,7 +255,8 @@ export const GroupManager: React.FC<GroupManagerProps> = ({ tripId, token: propT
       wsRef.current?.close(); setIsSharing(false); toast.info('Location sharing stopped.');
     } else {
       if (!navigator.geolocation) { toast.error('Geolocation not supported.'); return; }
-      const ws = new WebSocket(`ws://localhost:5000/api/groups/ws/location/${groupInfo?.id}?token=${authToken}`);
+      const wsBaseUrl = import.meta.env.VITE_API_BASE_URL.replace(/^http/, 'ws');
+      const ws = new WebSocket(`${wsBaseUrl}/groups/ws/location/${groupInfo?.id}?token=${authToken}`);
       ws.onopen = () => { setIsSharing(true); toast.success('Location sharing active.'); };
       ws.onmessage = (e) => {
         const d = JSON.parse(e.data);

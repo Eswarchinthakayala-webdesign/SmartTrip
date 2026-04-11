@@ -121,7 +121,7 @@ export const ChecklistManager = ({
     if (!tripId || !token) return;
     const load = async () => {
       try {
-        const res = await fetch(`http://localhost:5000/api/trips/${tripId}/packing-list`, {
+        const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/trips/${tripId}/packing-list`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (res.ok) {
@@ -157,7 +157,7 @@ export const ChecklistManager = ({
     const fallback = AI_SUGGESTIONS[active] ?? [];
 
     try {
-      const res = await fetch('http://localhost:5000/api/suggest-checklist-items', {
+      const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/suggest-checklist-items`, {
         method: 'POST',
         headers: { 
             'Content-Type': 'application/json',

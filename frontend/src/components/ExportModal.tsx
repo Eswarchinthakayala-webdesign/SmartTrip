@@ -20,7 +20,7 @@ export const ExportModal: React.FC<{ isOpen: boolean; onClose: () => void; token
   useEffect(() => {
     if (isOpen) {
       setLoading(true);
-      fetch("http://localhost:5000/api/all", {
+      fetch(`${import.meta.env.VITE_API_BASE_URL}/all`, {
         headers: { "Authorization": `Bearer ${token}` }
       })
       .then(res => {

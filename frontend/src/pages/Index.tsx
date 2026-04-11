@@ -21,7 +21,7 @@ const Index = () => {
   const handleSubmit = async (preferences: TravelPreferences) => {
     setIsLoading(true);
     try {
-      const response = await fetch("http://localhost:5000/api/generate-plan", {
+      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/generate-plan`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

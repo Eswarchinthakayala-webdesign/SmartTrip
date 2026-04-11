@@ -379,7 +379,7 @@ export const ChatPanel = () => {
   const fetchSessions = async () => {
     if (!token) return;
     try {
-      const res = await fetch("http://localhost:5000/api/chat/sessions", {
+      const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/chat/sessions`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) setSessions(await res.json());
@@ -391,8 +391,10 @@ export const ChatPanel = () => {
   /* WebSocket */
   useEffect(() => {
     if (!token || (!currentSessionId && messages.length === 0)) return;
-    const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
-    const url = `${proto}//localhost:5000/api/chat/ws?token=${token}${currentSessionId ? `&session_id=${currentSessionId}` : ""}`;
+    const baseApiUrl = import.meta.env.VITE_API_BASE_URL; // e.g. http://localhost:5000/api
+    const wsProto = baseApiUrl.startsWith('https') ? 'wss' : 'ws';
+    const wsBase = baseApiUrl.replace(/^https?:\/\//, '');
+    const url = `${wsProto}://${wsBase}/chat/ws?token=${token}${currentSessionId ? `&session_id=${currentSessionId}` : ""}`;
     const ws = new WebSocket(url);
     ws.onopen = () => setIsConnected(true);
     ws.onclose = () => { setIsConnected(false); setIsTyping(false); };
